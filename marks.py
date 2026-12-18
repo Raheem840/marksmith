@@ -43,11 +43,25 @@ def filter_students(marks, max_maths, min_programming):
     return marks[mask]
 
 
+def add_bonus(marks, bonus):
+    """Add one bonus per subject to every student (returns a new array)."""
+    return marks + bonus
+
+
+def above_average(marks):
+    """Each mark minus its subject's average."""
+    return marks - subject_averages(marks)
+
+
 def run_checks():
     assert list(subject(marks, 1)) == [85, 52, 78, 49, 67]
     assert best_student(marks) == 2
     assert hardest_subject(marks) == 0
     assert len(filter_students(marks, 80, 60)) == 2
+    original = marks.copy()
+    assert list(add_bonus(marks, np.array([0, 5, 10]))[0]) == [72, 90, 74]
+    assert (marks == original).all()              # original unchanged
+    assert above_average(marks)[0, 0] == 13.0
 
 
 if __name__ == "__main__":
