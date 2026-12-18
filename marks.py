@@ -21,3 +21,12 @@ print("marks below 50:", np.sum(marks < 50))
 
 assert list(subject(marks, 1)) == [85, 52, 78, 49, 67]
 print("subject() works")
+
+
+subjects = ["Maths","Programming","Networks"]
+
+best_student = np.argmax(np.mean(marks,axis=1))
+hardest_subject = np.argmin(np.mean(marks,axis=0))
+print("Best Subject : S0" + str(best_student+1))
+print("Hardest subject :", subjects[hardest_subject])
+print("Highest mark: ", np.max(marks))
