@@ -1,4 +1,4 @@
-from data import load_df, to_array, append_student, SUBJECTS
+from data import load_df, to_array, next_id,append_student, SUBJECTS
 
 def ask_mark(subject):
     while True:
@@ -18,20 +18,30 @@ def ask_text(prompt):
         if text:
             return text 
         print("This can't be empty")
-               
+        
+def ask_yes_no(prompt):
+    while True:
+        answer = input("Y/N").strip().lower()
+        if answer in ("y","n"):
+            return answer == "y"
+        print("Type 'y' or 'n'")               
 
 def add_student_flow():
       # ask name, group, then 3 marks; reject a duplicate name
-      existing=load_df()["name"].to_list()
-      while True:
-          name = ask_text("Enter name: ")
-          if name not in existing:
-              break
-          print(f"{name} already exists.")
+      df = load_df()
+      name= ask_text("Enter name: ").title()
+      same_name= df[df["name"].str.lower() == name.lower()]
+      if not same_name.empty:
+          print(f"Already exists on file with that name  : {same_name["id"].to_list()}")
+          if not ask_yes_no("Is this a different student"):
+              print("Cancelled")
+              return
+                        
       group=ask_text("Enter group: ")
       marks=[ask_mark(subject) for subject in SUBJECTS]
-      append_student(name,group,marks)
-      print(f"Added {name} (group {group}): {marks}")
+      student_id = next_id(df)
+      append_student(student_id,name,group,marks)
+      print(f"Added {student_id} {name} (group {group}): {marks}")
 
 def main():
     while True:
