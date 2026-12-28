@@ -11,9 +11,27 @@ def ask_mark(subject):
         if 0 <= mark <= 100:
             return mark
         print("Mark should be between 0 and 100")
+        
+def ask_text(prompt):
+    while True:
+        text = input(prompt).strip().upper()
+        if text:
+            return text 
+        print("This can't be empty")
+               
 
 def add_student_flow():
-    ...   # ask name, group, then 3 marks; reject a duplicate name
+      # ask name, group, then 3 marks; reject a duplicate name
+      existing=load_df()["name"].to_list()
+      while True:
+          name = ask_text("Enter name: ")
+          if name not in existing:
+              break
+          print(f"{name} already exists.")
+      group=ask_text("Enter group: ")
+      marks=[ask_mark(subject) for subject in SUBJECTS]
+      append_student(name,group,marks)
+      print(f"Added {name} (group {group}): {marks}")
 
 def main():
     while True:
